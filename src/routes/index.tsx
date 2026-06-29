@@ -154,7 +154,7 @@ function LandingPage() {
     <div className="min-h-screen bg-background text-foreground antialiased selection:bg-primary/30">
       {/* NAV */}
       <header className="absolute inset-x-0 top-0 z-30">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6 lg:px-10">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-6 sm:py-6 lg:px-10">
           <a href="#top" className="font-display text-xl tracking-tight">
             DPPS<span className="text-gradient-accent">.</span>
           </a>
