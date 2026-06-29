@@ -25,12 +25,13 @@ export const Route = createFileRoute("/")({
 });
 
 const PRICE_KES = 1499;
-const PRICE_ORIGINAL = 4500;
+const PRICE_USD = 12;
+const PRICE_ORIGINAL = 35;
 
 const stats = [
   { value: "12", label: "Modules", icon: BookOpen },
   { value: "30", label: "Day Roadmap", icon: Sparkles },
-  { value: "100K+", label: "KES Target / Mo", icon: ArrowRight },
+  { value: "$5K+", label: "USD Target / Mo", icon: ArrowRight },
   { value: "237", label: "Happy Buyers", icon: CheckCircle2 },
 ];
 
