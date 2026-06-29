@@ -282,17 +282,17 @@ function LandingPage() {
 
       {/* STATS BAR */}
       <section className="relative">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <div className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl sm:grid-cols-4">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-10">
+          <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/5 backdrop-blur-xl sm:grid-cols-4 sm:rounded-3xl">
             {stats.map((s) => (
               <div
                 key={s.label}
-                className="bg-card/40 px-6 py-8 text-center"
+                className="bg-card/40 px-4 py-6 text-center sm:px-6 sm:py-8"
               >
-                <div className="font-display text-3xl text-foreground sm:text-4xl">
+                <div className="font-display text-2xl text-foreground sm:text-3xl lg:text-4xl">
                   {s.value}
                 </div>
-                <div className="mt-2 text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+                <div className="mt-2 text-[9px] font-bold uppercase tracking-[0.18em] text-muted-foreground sm:text-[10px] sm:tracking-[0.2em]">
                   {s.label}
                 </div>
               </div>
@@ -302,8 +302,8 @@ function LandingPage() {
       </section>
 
       {/* FEATURES */}
-      <section id="preview" className="py-24 lg:py-32">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10">
+      <section id="preview" className="py-16 sm:py-24 lg:py-32">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-10">
           <div className="mx-auto max-w-2xl text-center">
             <span className="inline-block rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
               What's Inside
