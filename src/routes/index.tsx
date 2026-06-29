@@ -344,24 +344,24 @@ function LandingPage() {
       </section>
 
       {/* CTA / BUY */}
-      <section id="buy" className="relative overflow-hidden pb-28">
+      <section id="buy" className="relative overflow-hidden pb-20 sm:pb-28">
         <div className="aurora pointer-events-none absolute inset-x-0 top-0 h-[500px]" />
-        <div className="relative mx-auto max-w-5xl px-6 lg:px-10">
-          <div className="overflow-hidden rounded-[2.5rem] border border-white/10 bg-gradient-to-br from-card/80 via-card/50 to-card/80 p-1 backdrop-blur-xl shadow-[0_40px_120px_-20px_oklch(0.58_0.22_275/0.4)]">
-            <div className="grid items-center gap-10 rounded-[2.3rem] bg-background/40 p-8 backdrop-blur md:grid-cols-[1.1fr_1fr] md:p-12">
+        <div className="relative mx-auto max-w-5xl px-5 sm:px-6 lg:px-10">
+          <div className="overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-card/80 via-card/50 to-card/80 p-1 backdrop-blur-xl shadow-[0_40px_120px_-20px_oklch(0.58_0.22_275/0.4)] sm:rounded-[2.5rem]">
+            <div className="grid items-center gap-8 rounded-[1.4rem] bg-background/40 p-6 backdrop-blur sm:gap-10 sm:rounded-[2.3rem] sm:p-8 md:grid-cols-[1.1fr_1fr] md:p-12">
               <div>
-                <span className="inline-block rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-[oklch(0.78_0.18_275)]">
+                <span className="inline-block rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[oklch(0.78_0.18_275)] sm:text-[11px] sm:tracking-[0.2em]">
                   Launch-week pricing
                 </span>
-                <h3 className="mt-5 font-display text-4xl tracking-tight sm:text-5xl">
+                <h3 className="mt-4 font-display text-3xl tracking-tight sm:mt-5 sm:text-4xl lg:text-5xl">
                   <span className="text-gradient-hero">Ready to start?</span>
                 </h3>
-                <p className="mt-4 text-muted-foreground">
+                <p className="mt-3 text-sm text-muted-foreground sm:mt-4 sm:text-base">
                   Pay once with your card. The PDF is yours instantly — and free lifetime
                   updates come with it.
                 </p>
 
-                <ul className="mt-7 space-y-3 text-sm">
+                <ul className="mt-6 space-y-3 text-sm sm:mt-7">
                   {[
                     "Instant download after payment (PDF, 28 pages)",
                     "Free lifetime updates to future editions",
@@ -378,18 +378,18 @@ function LandingPage() {
                 </ul>
               </div>
 
-              <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-[oklch(0.58_0.22_275)] to-[oklch(0.42_0.20_280)] p-7 shadow-[0_30px_80px_-15px_oklch(0.58_0.22_275/0.55)]">
-                <div className="flex items-baseline justify-between">
-                  <div>
-                    <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/70">
+              <div className="rounded-2xl border border-white/10 bg-gradient-to-br from-[oklch(0.58_0.22_275)] to-[oklch(0.42_0.20_280)] p-5 shadow-[0_30px_80px_-15px_oklch(0.58_0.22_275/0.55)] sm:rounded-3xl sm:p-7">
+                <div className="flex items-baseline justify-between gap-3">
+                  <div className="min-w-0">
+                    <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-white/70 sm:tracking-[0.2em]">
                       One-time payment
                     </div>
                     <div className="mt-1 flex items-baseline gap-2">
-                      <span className="font-display text-5xl text-white">${PRICE_USD}</span>
-                      <span className="text-white/60 line-through">${PRICE_ORIGINAL}</span>
+                      <span className="font-display text-4xl text-white sm:text-5xl">${PRICE_USD}</span>
+                      <span className="text-sm text-white/60 line-through">${PRICE_ORIGINAL}</span>
                     </div>
                   </div>
-                  <span className="rounded-full bg-white/15 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-white">
+                  <span className="shrink-0 rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-white sm:px-3">
                     -{Math.round(((PRICE_ORIGINAL - PRICE_USD) / PRICE_ORIGINAL) * 100)}%
                   </span>
                 </div>
