@@ -154,7 +154,7 @@ function LandingPage() {
     <div className="min-h-screen bg-background text-foreground antialiased selection:bg-primary/30">
       {/* NAV */}
       <header className="absolute inset-x-0 top-0 z-30">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6 lg:px-10">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-6 sm:py-6 lg:px-10">
           <a href="#top" className="font-display text-xl tracking-tight">
             DPPS<span className="text-gradient-accent">.</span>
           </a>
@@ -196,7 +196,7 @@ function LandingPage() {
       </header>
 
       {/* HERO */}
-      <section id="top" className="relative overflow-hidden pt-32 pb-20 lg:pt-40 lg:pb-28">
+      <section id="top" className="relative overflow-hidden pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-40 lg:pb-28">
         {/* Aurora glow */}
         <div className="aurora pointer-events-none absolute inset-x-0 -top-40 h-[600px]" />
         {/* Grid background */}
@@ -210,28 +210,28 @@ function LandingPage() {
           }}
         />
 
-        <div className="relative mx-auto grid max-w-7xl items-center gap-16 px-6 lg:grid-cols-[1.1fr_1fr] lg:px-10">
-          <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[oklch(0.78_0.18_275)]">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 sm:gap-12 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:px-10">
+          <div className="order-2 lg:order-1">
+            <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[oklch(0.78_0.18_275)] sm:text-[11px]">
               <Sparkles className="size-3" />
               Limited Edition Guide
             </span>
-            <h1 className="mt-6 font-display text-5xl leading-[0.95] tracking-tight sm:text-6xl lg:text-7xl">
+            <h1 className="mt-5 font-display text-4xl leading-[0.95] tracking-tight sm:mt-6 sm:text-6xl lg:text-7xl">
               <span className="text-gradient-hero">Digital Product</span>
               <br />
               <span className="text-gradient-accent">Profit System</span>
             </h1>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <p className="mt-5 max-w-xl text-sm leading-relaxed text-muted-foreground sm:mt-6 sm:text-base lg:text-lg">
               The A-to-Z blueprint creators use to launch automated digital product
               businesses earning{" "}
               <span className="font-semibold text-foreground">$5,000+ USD per month</span> —
               built for TikTok, Instagram and the modern online buyer.
             </p>
 
-            <div className="mt-10 flex flex-wrap items-center gap-5">
+            <div className="mt-8 flex flex-wrap items-center gap-4 sm:mt-10 sm:gap-5">
               <a
                 href="#buy"
-                className="group inline-flex items-center gap-3 rounded-full bg-primary px-7 py-4 text-sm font-bold text-primary-foreground shadow-[0_20px_60px_-15px_oklch(0.58_0.22_275/0.7)] transition hover:-translate-y-0.5"
+                className="group inline-flex items-center gap-3 rounded-full bg-primary px-6 py-3.5 text-sm font-bold text-primary-foreground shadow-[0_20px_60px_-15px_oklch(0.58_0.22_275/0.7)] transition hover:-translate-y-0.5 sm:px-7 sm:py-4"
               >
                 Grab Your Copy
                 <span className="grid size-7 place-items-center rounded-full bg-white/15 transition group-hover:translate-x-1">
@@ -241,14 +241,14 @@ function LandingPage() {
               <div className="flex items-baseline gap-2 text-sm">
                 <span className="text-muted-foreground line-through">${PRICE_ORIGINAL}</span>
                 <span className="font-display text-2xl text-foreground">${PRICE_USD}</span>
-                <span className="text-xs font-semibold uppercase tracking-widest text-[oklch(0.78_0.18_155)]">
+                <span className="text-[10px] font-semibold uppercase tracking-widest text-[oklch(0.78_0.18_155)] sm:text-xs">
                   Save {Math.round(((PRICE_ORIGINAL - PRICE_USD) / PRICE_ORIGINAL) * 100)}%
                 </span>
               </div>
             </div>
 
-            <div className="mt-10 flex items-center gap-4 text-xs text-muted-foreground">
-              <div className="flex -space-x-2">
+            <div className="mt-8 flex items-center gap-4 text-xs text-muted-foreground sm:mt-10">
+              <div className="flex shrink-0 -space-x-2">
                 {[0, 1, 2, 3].map((i) => (
                   <div
                     key={i}
@@ -256,24 +256,24 @@ function LandingPage() {
                   />
                 ))}
               </div>
-              <div>
+              <div className="min-w-0">
                 <div className="font-semibold text-foreground">★★★★★ 4.9 / 5</div>
-                <div>Loved by 5,200+ creators worldwide</div>
+                <div className="truncate">Loved by 5,200+ creators worldwide</div>
               </div>
             </div>
           </div>
 
           {/* Book mockup */}
-          <div className="relative mx-auto flex w-full max-w-md items-end justify-center lg:max-w-none">
-            <div className="pedestal absolute bottom-0 left-1/2 z-0 h-32 w-[90%] -translate-x-1/2 rounded-[50%]" />
+          <div className="relative order-1 mx-auto flex w-full max-w-xs items-end justify-center sm:max-w-sm lg:order-2 lg:max-w-none">
+            <div className="pedestal absolute bottom-0 left-1/2 z-0 h-24 w-[90%] -translate-x-1/2 rounded-[50%] sm:h-32" />
             <img
               src={bookCover}
               alt="Digital Product Profit System book cover"
               width={1024}
               height={1280}
-              className="relative z-10 max-h-[560px] w-auto -rotate-3 drop-shadow-[0_40px_60px_oklch(0.08_0.02_270/0.7)] transition-transform duration-700 hover:rotate-0"
+              className="relative z-10 max-h-[360px] w-auto -rotate-3 drop-shadow-[0_40px_60px_oklch(0.08_0.02_270/0.7)] transition-transform duration-700 hover:rotate-0 sm:max-h-[460px] lg:max-h-[560px]"
             />
-            <div className="absolute right-2 top-8 z-20 rounded-full border border-white/15 bg-card/80 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-foreground backdrop-blur">
+            <div className="absolute right-0 top-4 z-20 rounded-full border border-white/15 bg-card/80 px-2.5 py-1 text-[9px] font-bold uppercase tracking-widest text-foreground backdrop-blur sm:right-2 sm:top-8 sm:px-3 sm:text-[10px]">
               2026 Edition
             </div>
           </div>
@@ -282,17 +282,17 @@ function LandingPage() {
 
       {/* STATS BAR */}
       <section className="relative">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <div className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl sm:grid-cols-4">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-10">
+          <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/5 backdrop-blur-xl sm:grid-cols-4 sm:rounded-3xl">
             {stats.map((s) => (
               <div
                 key={s.label}
-                className="bg-card/40 px-6 py-8 text-center"
+                className="bg-card/40 px-4 py-6 text-center sm:px-6 sm:py-8"
               >
-                <div className="font-display text-3xl text-foreground sm:text-4xl">
+                <div className="font-display text-2xl text-foreground sm:text-3xl lg:text-4xl">
                   {s.value}
                 </div>
-                <div className="mt-2 text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+                <div className="mt-2 text-[9px] font-bold uppercase tracking-[0.18em] text-muted-foreground sm:text-[10px] sm:tracking-[0.2em]">
                   {s.label}
                 </div>
               </div>
@@ -302,30 +302,30 @@ function LandingPage() {
       </section>
 
       {/* FEATURES */}
-      <section id="preview" className="py-24 lg:py-32">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10">
+      <section id="preview" className="py-16 sm:py-24 lg:py-32">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-10">
           <div className="mx-auto max-w-2xl text-center">
-            <span className="inline-block rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+            <span className="inline-block rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground sm:text-[11px] sm:tracking-[0.2em]">
               What's Inside
             </span>
-            <h2 className="mt-6 font-display text-4xl tracking-tight sm:text-5xl lg:text-6xl">
+            <h2 className="mt-5 font-display text-3xl tracking-tight sm:mt-6 sm:text-5xl lg:text-6xl">
               <span className="text-gradient-hero">Everything you need to</span>
               <br />
               <span className="text-gradient-accent">launch & profit</span>
             </h2>
-            <p className="mt-5 text-muted-foreground">
+            <p className="mt-4 text-sm text-muted-foreground sm:mt-5 sm:text-base">
               12 modules, a 30-day launch roadmap and the exact playbooks used to sell digital
               products worldwide.
             </p>
           </div>
 
-          <div className="mt-16 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid gap-4 sm:mt-16 sm:grid-cols-2 lg:grid-cols-3">
             {features.map((f) => {
               const Icon = f.icon;
               return (
                 <div
                   key={f.title}
-                  className="group relative overflow-hidden rounded-2xl border border-white/10 bg-card/50 p-6 backdrop-blur transition hover:border-white/20 hover:bg-card/80"
+                  className="group relative overflow-hidden rounded-2xl border border-white/10 bg-card/50 p-5 backdrop-blur transition hover:border-white/20 hover:bg-card/80 sm:p-6"
                 >
                   <div
                     className={`mb-5 inline-flex size-11 items-center justify-center rounded-xl border ${accentMap[f.accent]}`}
@@ -344,24 +344,24 @@ function LandingPage() {
       </section>
 
       {/* CTA / BUY */}
-      <section id="buy" className="relative overflow-hidden pb-28">
+      <section id="buy" className="relative overflow-hidden pb-20 sm:pb-28">
         <div className="aurora pointer-events-none absolute inset-x-0 top-0 h-[500px]" />
-        <div className="relative mx-auto max-w-5xl px-6 lg:px-10">
-          <div className="overflow-hidden rounded-[2.5rem] border border-white/10 bg-gradient-to-br from-card/80 via-card/50 to-card/80 p-1 backdrop-blur-xl shadow-[0_40px_120px_-20px_oklch(0.58_0.22_275/0.4)]">
-            <div className="grid items-center gap-10 rounded-[2.3rem] bg-background/40 p-8 backdrop-blur md:grid-cols-[1.1fr_1fr] md:p-12">
+        <div className="relative mx-auto max-w-5xl px-5 sm:px-6 lg:px-10">
+          <div className="overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-card/80 via-card/50 to-card/80 p-1 backdrop-blur-xl shadow-[0_40px_120px_-20px_oklch(0.58_0.22_275/0.4)] sm:rounded-[2.5rem]">
+            <div className="grid items-center gap-8 rounded-[1.4rem] bg-background/40 p-6 backdrop-blur sm:gap-10 sm:rounded-[2.3rem] sm:p-8 md:grid-cols-[1.1fr_1fr] md:p-12">
               <div>
-                <span className="inline-block rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-[oklch(0.78_0.18_275)]">
+                <span className="inline-block rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[oklch(0.78_0.18_275)] sm:text-[11px] sm:tracking-[0.2em]">
                   Launch-week pricing
                 </span>
-                <h3 className="mt-5 font-display text-4xl tracking-tight sm:text-5xl">
+                <h3 className="mt-4 font-display text-3xl tracking-tight sm:mt-5 sm:text-4xl lg:text-5xl">
                   <span className="text-gradient-hero">Ready to start?</span>
                 </h3>
-                <p className="mt-4 text-muted-foreground">
+                <p className="mt-3 text-sm text-muted-foreground sm:mt-4 sm:text-base">
                   Pay once with your card. The PDF is yours instantly — and free lifetime
                   updates come with it.
                 </p>
 
-                <ul className="mt-7 space-y-3 text-sm">
+                <ul className="mt-6 space-y-3 text-sm sm:mt-7">
                   {[
                     "Instant download after payment (PDF, 28 pages)",
                     "Free lifetime updates to future editions",
@@ -378,18 +378,18 @@ function LandingPage() {
                 </ul>
               </div>
 
-              <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-[oklch(0.58_0.22_275)] to-[oklch(0.42_0.20_280)] p-7 shadow-[0_30px_80px_-15px_oklch(0.58_0.22_275/0.55)]">
-                <div className="flex items-baseline justify-between">
-                  <div>
-                    <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/70">
+              <div className="rounded-2xl border border-white/10 bg-gradient-to-br from-[oklch(0.58_0.22_275)] to-[oklch(0.42_0.20_280)] p-5 shadow-[0_30px_80px_-15px_oklch(0.58_0.22_275/0.55)] sm:rounded-3xl sm:p-7">
+                <div className="flex items-baseline justify-between gap-3">
+                  <div className="min-w-0">
+                    <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-white/70 sm:tracking-[0.2em]">
                       One-time payment
                     </div>
                     <div className="mt-1 flex items-baseline gap-2">
-                      <span className="font-display text-5xl text-white">${PRICE_USD}</span>
-                      <span className="text-white/60 line-through">${PRICE_ORIGINAL}</span>
+                      <span className="font-display text-4xl text-white sm:text-5xl">${PRICE_USD}</span>
+                      <span className="text-sm text-white/60 line-through">${PRICE_ORIGINAL}</span>
                     </div>
                   </div>
-                  <span className="rounded-full bg-white/15 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-white">
+                  <span className="shrink-0 rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-white sm:px-3">
                     -{Math.round(((PRICE_ORIGINAL - PRICE_USD) / PRICE_ORIGINAL) * 100)}%
                   </span>
                 </div>
@@ -452,7 +452,7 @@ function LandingPage() {
 
       {/* FOOTER */}
       <footer id="contact" className="border-t border-white/10 py-10 text-sm">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 lg:flex-row lg:px-10">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 text-center sm:px-6 lg:flex-row lg:px-10 lg:text-left">
           <div className="font-display text-lg">
             DPPS<span className="text-gradient-accent">.</span>
           </div>
