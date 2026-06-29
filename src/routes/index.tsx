@@ -325,7 +325,7 @@ function LandingPage() {
               return (
                 <div
                   key={f.title}
-                  className="group relative overflow-hidden rounded-2xl border border-white/10 bg-card/50 p-6 backdrop-blur transition hover:border-white/20 hover:bg-card/80"
+                  className="group relative overflow-hidden rounded-2xl border border-white/10 bg-card/50 p-5 backdrop-blur transition hover:border-white/20 hover:bg-card/80 sm:p-6"
                 >
                   <div
                     className={`mb-5 inline-flex size-11 items-center justify-center rounded-xl border ${accentMap[f.accent]}`}
