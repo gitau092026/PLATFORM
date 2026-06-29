@@ -53,7 +53,7 @@ const features = [
   },
   {
     title: "Sales Copy That Converts",
-    body: "Plug-and-play headlines, hooks and DM scripts that overcome the "is this legit?" objection and convert browsers into Buy Now taps.",
+    body: "Plug-and-play headlines, hooks and DM scripts that overcome the \"is this legit?\" objection and convert browsers into Buy Now taps.",
   },
   {
     title: "Scale Beyond $5,000 / Month",
