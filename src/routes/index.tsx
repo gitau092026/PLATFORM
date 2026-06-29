@@ -63,9 +63,7 @@ const features = [
 
 declare global {
   interface Window {
-    IntaSend?: new (opts: { publicAPIKey: string; live: boolean }) => {
-      on: (event: string, cb: (results: unknown) => void) => ReturnType<Window["IntaSend"]>["on"] extends never ? never : ReturnType<NonNullable<Window["IntaSend"]>>;
-    };
+    IntaSend?: unknown;
   }
 }
 
