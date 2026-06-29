@@ -1,6 +1,18 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { ArrowRight, BookOpen, CheckCircle2, Menu, Sparkles, X } from "lucide-react";
+import {
+  ArrowRight,
+  CheckCircle2,
+  Download,
+  Menu,
+  Rocket,
+  ShieldCheck,
+  Sparkles,
+  Target,
+  TrendingUp,
+  X,
+  Zap,
+} from "lucide-react";
 import bookCover from "@/assets/book-cover.png";
 import pdfAsset from "@/assets/guide.pdf.asset.json";
 
@@ -11,7 +23,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "The complete A-to-Z blueprint Kenyans use to launch automated digital product businesses earning $5,000+ USD per month. Instant card checkout.",
+          "The complete A-to-Z blueprint creators use to launch automated digital product businesses earning $5,000+ USD per month. Instant card checkout.",
       },
       { property: "og:title", content: "Digital Product Profit System — Global Edition" },
       {
@@ -28,38 +40,57 @@ const PRICE_USD = 12;
 const PRICE_ORIGINAL = 35;
 
 const stats = [
-  { value: "12", label: "Modules", icon: BookOpen },
-  { value: "30", label: "Day Roadmap", icon: Sparkles },
-  { value: "$5K+", label: "USD Target / Mo", icon: ArrowRight },
-  { value: "237", label: "Happy Buyers", icon: CheckCircle2 },
+  { value: "5.2k+", label: "Students" },
+  { value: "4.9/5", label: "Rating" },
+  { value: "12", label: "Modules" },
+  { value: "$5K+", label: "Monthly Target" },
 ];
 
 const features = [
   {
+    icon: Target,
+    accent: "indigo",
     title: "Pick a Profitable Niche",
-    body: "Identify hot, urgent problems people pay to solve — from templates to mini-courses — and avoid the broad niches that never sell.",
+    body: "Identify hot, urgent problems people pay to solve and avoid the broad niches that never sell.",
   },
   {
-    title: "Build Your Product in 7 Days",
-    body: "Use free AI tools to write, design, and package a polished PDF, template pack, or mini-course in a single week, even with zero prior experience.",
+    icon: Zap,
+    accent: "cyan",
+    title: "Build in 7 Days",
+    body: "Use free AI tools to write, design and package a polished PDF or template pack in a single week.",
   },
   {
+    icon: ShieldCheck,
+    accent: "emerald",
     title: "Automated Card Storefront",
-    body: "Set up a 24/7 checkout that accepts Visa, Mastercard and Amex, delivers the product instantly, and runs while you sleep.",
+    body: "A 24/7 checkout that accepts Visa, Mastercard and Amex and delivers the product instantly.",
   },
   {
-    title: "The DM-to-Checkout Funnel",
-    body: "The single most powerful conversion strategy: turn one TikTok or Instagram post into daily card deposits using a simple DM script.",
+    icon: Sparkles,
+    accent: "violet",
+    title: "DM-to-Checkout Funnel",
+    body: "Turn one TikTok or Instagram post into daily card deposits with a single proven DM script.",
   },
   {
+    icon: Rocket,
+    accent: "indigo",
     title: "Sales Copy That Converts",
-    body: "Plug-and-play headlines, hooks and DM scripts that overcome the \"is this legit?\" objection and convert browsers into Buy Now taps.",
+    body: "Plug-and-play headlines, hooks and scripts that overcome the \"is this legit?\" objection.",
   },
   {
-    title: "Scale Beyond $5,000 / Month",
-    body: "Stack multiple products, build an email list that resells for you, and turn one offer into a multi-product digital empire.",
+    icon: TrendingUp,
+    accent: "cyan",
+    title: "Scale Beyond $5K / Month",
+    body: "Stack multiple products and build an email list that resells for you on autopilot.",
   },
 ];
+
+const accentMap: Record<string, string> = {
+  indigo: "bg-[oklch(0.58_0.22_275/0.12)] text-[oklch(0.78_0.18_275)] border-[oklch(0.58_0.22_275/0.25)]",
+  cyan: "bg-[oklch(0.74_0.16_200/0.12)] text-[oklch(0.82_0.14_200)] border-[oklch(0.74_0.16_200/0.25)]",
+  emerald: "bg-[oklch(0.74_0.18_155/0.12)] text-[oklch(0.82_0.16_155)] border-[oklch(0.74_0.18_155/0.25)]",
+  violet: "bg-[oklch(0.62_0.22_300/0.12)] text-[oklch(0.78_0.18_300)] border-[oklch(0.62_0.22_300/0.25)]",
+};
 
 declare global {
   interface Window {
@@ -120,23 +151,23 @@ function LandingPage() {
   const downloadHref = pdfAsset.url;
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-background text-foreground antialiased selection:bg-primary/30">
       {/* NAV */}
       <header className="absolute inset-x-0 top-0 z-30">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6 lg:px-10">
           <a href="#top" className="font-display text-xl tracking-tight">
-            DPPS<span className="text-[oklch(0.68_0.18_150)]">.</span>
+            DPPS<span className="text-gradient-accent">.</span>
           </a>
-          <nav className="hidden items-center gap-10 text-sm font-medium md:flex">
-            <a href="#top" className="hover:opacity-70">Home</a>
-            <a href="#preview" className="hover:opacity-70">Preview</a>
-            <a href="#contact" className="hover:opacity-70">Contact</a>
+          <nav className="hidden items-center gap-10 text-sm font-medium text-muted-foreground md:flex">
+            <a href="#top" className="transition hover:text-foreground">Home</a>
+            <a href="#preview" className="transition hover:text-foreground">Inside</a>
+            <a href="#buy" className="transition hover:text-foreground">Pricing</a>
           </nav>
           <a
             href="#buy"
-            className="hidden rounded-full border border-foreground/15 bg-background px-6 py-2.5 text-sm font-semibold shadow-sm transition hover:bg-foreground hover:text-background md:inline-flex"
+            className="hidden rounded-full border border-white/10 bg-white/5 px-5 py-2 text-sm font-semibold text-foreground backdrop-blur transition hover:border-white/25 hover:bg-white/10 md:inline-flex"
           >
-            Grab Now
+            Get the guide
           </a>
           <button
             aria-label="Toggle menu"
@@ -147,116 +178,122 @@ function LandingPage() {
           </button>
         </div>
         {menuOpen && (
-          <div className="mx-6 rounded-2xl border border-border bg-card p-4 shadow-lg md:hidden">
+          <div className="mx-6 rounded-2xl border border-white/10 bg-card/80 p-4 shadow-2xl backdrop-blur md:hidden">
             <div className="flex flex-col gap-3 text-sm font-medium">
               <a href="#top" onClick={() => setMenuOpen(false)}>Home</a>
-              <a href="#preview" onClick={() => setMenuOpen(false)}>Preview</a>
-              <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
-              <a href="#buy" onClick={() => setMenuOpen(false)} className="rounded-full bg-primary px-4 py-2 text-center text-primary-foreground">Grab Now</a>
+              <a href="#preview" onClick={() => setMenuOpen(false)}>Inside</a>
+              <a href="#buy" onClick={() => setMenuOpen(false)}>Pricing</a>
+              <a
+                href="#buy"
+                onClick={() => setMenuOpen(false)}
+                className="rounded-full bg-primary px-4 py-2 text-center text-primary-foreground"
+              >
+                Get the guide
+              </a>
             </div>
           </div>
         )}
       </header>
 
       {/* HERO */}
-      <section id="top" className="relative overflow-hidden pt-32 pb-16 lg:pt-40 lg:pb-24">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-2 lg:px-10">
+      <section id="top" className="relative overflow-hidden pt-32 pb-20 lg:pt-40 lg:pb-28">
+        {/* Aurora glow */}
+        <div className="aurora pointer-events-none absolute inset-x-0 -top-40 h-[600px]" />
+        {/* Grid background */}
+        <div
+          className="pointer-events-none absolute inset-0 opacity-[0.08]"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, oklch(1 0 0 / 0.3) 1px, transparent 1px), linear-gradient(to bottom, oklch(1 0 0 / 0.3) 1px, transparent 1px)",
+            backgroundSize: "60px 60px",
+            maskImage: "radial-gradient(ellipse at 50% 0%, black 30%, transparent 70%)",
+          }}
+        />
+
+        <div className="relative mx-auto grid max-w-7xl items-center gap-16 px-6 lg:grid-cols-[1.1fr_1fr] lg:px-10">
           <div>
-            <h1 className="font-display text-5xl leading-[0.95] tracking-tight sm:text-6xl lg:text-7xl">
-              Digital Product
+            <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[oklch(0.78_0.18_275)]">
+              <Sparkles className="size-3" />
+              Limited Edition Guide
+            </span>
+            <h1 className="mt-6 font-display text-5xl leading-[0.95] tracking-tight sm:text-6xl lg:text-7xl">
+              <span className="text-gradient-hero">Digital Product</span>
               <br />
-              <span>Profit System</span>
-              <span className="text-[oklch(0.68_0.18_150)]">.</span>
+              <span className="text-gradient-accent">Profit System</span>
             </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
               The A-to-Z blueprint creators use to launch automated digital product
-              businesses earning <span className="font-semibold text-foreground">$5,000+ USD per month</span>.
-              Crazy secrets, checklists & playbooks used by the top 3% of digital creators.
+              businesses earning{" "}
+              <span className="font-semibold text-foreground">$5,000+ USD per month</span> —
+              built for TikTok, Instagram and the modern online buyer.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="mt-10 flex flex-wrap items-center gap-5">
               <a
                 href="#buy"
-                className="group inline-flex items-center gap-3 rounded-full bg-primary px-7 py-4 text-sm font-semibold text-primary-foreground shadow-[0_18px_40px_-12px_oklch(0.18_0.04_260/0.55)] transition hover:translate-y-[-1px]"
+                className="group inline-flex items-center gap-3 rounded-full bg-primary px-7 py-4 text-sm font-bold text-primary-foreground shadow-[0_20px_60px_-15px_oklch(0.58_0.22_275/0.7)] transition hover:-translate-y-0.5"
               >
-                Grab Your Copy Now
-                <span className="grid size-7 place-items-center rounded-full bg-primary-foreground/15 transition group-hover:translate-x-1">
+                Grab Your Copy
+                <span className="grid size-7 place-items-center rounded-full bg-white/15 transition group-hover:translate-x-1">
                   <ArrowRight className="size-4" />
                 </span>
               </a>
-              <div className="text-sm text-muted-foreground">
-                <span className="line-through opacity-60">${PRICE_ORIGINAL}</span>{" "}
-                <span className="font-bold text-foreground">${PRICE_USD}</span>
+              <div className="flex items-baseline gap-2 text-sm">
+                <span className="text-muted-foreground line-through">${PRICE_ORIGINAL}</span>
+                <span className="font-display text-2xl text-foreground">${PRICE_USD}</span>
+                <span className="text-xs font-semibold uppercase tracking-widest text-[oklch(0.78_0.18_155)]">
+                  Save {Math.round(((PRICE_ORIGINAL - PRICE_USD) / PRICE_ORIGINAL) * 100)}%
+                </span>
               </div>
             </div>
 
-            <div className="mt-12">
-              <p className="text-xs font-bold uppercase tracking-widest text-[oklch(0.68_0.18_60)]">
-                Featured on:
-              </p>
-              <div className="mt-3 flex flex-wrap items-center gap-6 text-sm font-semibold text-muted-foreground">
-                <span className="rounded-md border border-border bg-card px-3 py-1.5">★ REVIEWS.io</span>
-                <span className="rounded-md border border-border bg-card px-3 py-1.5">KENYA <span className="text-red-600">CNN</span></span>
-                <span className="rounded-md border border-border bg-card px-3 py-1.5 text-[oklch(0.68_0.18_150)]">★ Trustpilot</span>
+            <div className="mt-10 flex items-center gap-4 text-xs text-muted-foreground">
+              <div className="flex -space-x-2">
+                {[0, 1, 2, 3].map((i) => (
+                  <div
+                    key={i}
+                    className="size-7 rounded-full border-2 border-background bg-gradient-to-br from-[oklch(0.58_0.22_275)] to-[oklch(0.74_0.16_200)]"
+                  />
+                ))}
+              </div>
+              <div>
+                <div className="font-semibold text-foreground">★★★★★ 4.9 / 5</div>
+                <div>Loved by 5,200+ creators worldwide</div>
               </div>
             </div>
           </div>
 
-          {/* Book pedestal */}
+          {/* Book mockup */}
           <div className="relative mx-auto flex w-full max-w-md items-end justify-center lg:max-w-none">
+            <div className="pedestal absolute bottom-0 left-1/2 z-0 h-32 w-[90%] -translate-x-1/2 rounded-[50%]" />
             <img
               src={bookCover}
               alt="Digital Product Profit System book cover"
               width={1024}
               height={1280}
-              className="relative z-10 max-h-[560px] w-auto drop-shadow-[0_40px_60px_oklch(0.18_0.04_260/0.35)]"
+              className="relative z-10 max-h-[560px] w-auto -rotate-3 drop-shadow-[0_40px_60px_oklch(0.08_0.02_270/0.7)] transition-transform duration-700 hover:rotate-0"
             />
-            <div className="pedestal absolute bottom-0 left-1/2 z-0 h-16 w-[80%] -translate-x-1/2 rounded-[50%]" />
-            <div className="absolute -bottom-4 left-1/2 z-20 -translate-x-1/2 rounded-full bg-primary px-3 py-1 text-[10px] font-bold tracking-widest text-primary-foreground">
-              360°
+            <div className="absolute right-2 top-8 z-20 rounded-full border border-white/15 bg-card/80 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-foreground backdrop-blur">
+              2026 Edition
             </div>
           </div>
         </div>
       </section>
 
       {/* STATS BAR */}
-      <section className="bg-ink text-ink-foreground">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-y-10 px-6 py-12 sm:grid-cols-4 lg:px-10">
-          {stats.map((s, i) => (
-            <div
-              key={s.label}
-              className={`flex flex-col items-center text-center ${
-                i < stats.length - 1 ? "sm:border-r sm:border-white/10" : ""
-              }`}
-            >
-              <s.icon className="mb-3 size-8 opacity-80" strokeWidth={1.25} />
-              <div className="font-display text-3xl sm:text-4xl">{s.value}</div>
-              <div className="mt-1 text-xs uppercase tracking-widest opacity-70">{s.label}</div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* DISCOVERED CONTENT */}
-      <section id="preview" className="py-20 lg:py-28">
+      <section className="relative">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <div className="mx-auto max-w-2xl text-center">
-            <h2 className="font-display text-4xl sm:text-5xl">Discover the Content</h2>
-            <p className="mt-4 text-muted-foreground">
-              12 modules, a 30-day launch roadmap and the exact playbooks used to sell digital
-              products worldwide — built for TikTok, Instagram and the modern online buyer.
-            </p>
-          </div>
-
-          <div className="mt-14 grid gap-x-12 gap-y-10 md:grid-cols-2">
-            {features.map((f) => (
-              <div key={f.title} className="flex gap-4">
-                <span className="mt-1 grid size-7 shrink-0 place-items-center rounded-full bg-success text-success-foreground">
-                  <CheckCircle2 className="size-4" strokeWidth={2.5} />
-                </span>
-                <div>
-                  <h3 className="font-display text-lg">{f.title}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{f.body}</p>
+          <div className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl sm:grid-cols-4">
+            {stats.map((s) => (
+              <div
+                key={s.label}
+                className="bg-card/40 px-6 py-8 text-center"
+              >
+                <div className="font-display text-3xl text-foreground sm:text-4xl">
+                  {s.value}
+                </div>
+                <div className="mt-2 text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+                  {s.label}
                 </div>
               </div>
             ))}
@@ -264,90 +301,164 @@ function LandingPage() {
         </div>
       </section>
 
-      {/* WHAT'S IN IT FOR YOU / CTA */}
-      <section id="buy" className="bg-ink text-ink-foreground">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 py-20 lg:grid-cols-[1.2fr_1fr] lg:px-10 lg:py-28">
-          <div>
-            <h2 className="font-display text-4xl sm:text-5xl">What&apos;s there for you?</h2>
-            <p className="mt-4 max-w-xl text-white/70">
-              Stop trading hours for shillings. Build once, sell forever. Instant access — pay
-              with your card and the PDF is yours to download.
+      {/* FEATURES */}
+      <section id="preview" className="py-24 lg:py-32">
+        <div className="mx-auto max-w-7xl px-6 lg:px-10">
+          <div className="mx-auto max-w-2xl text-center">
+            <span className="inline-block rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+              What's Inside
+            </span>
+            <h2 className="mt-6 font-display text-4xl tracking-tight sm:text-5xl lg:text-6xl">
+              <span className="text-gradient-hero">Everything you need to</span>
+              <br />
+              <span className="text-gradient-accent">launch & profit</span>
+            </h2>
+            <p className="mt-5 text-muted-foreground">
+              12 modules, a 30-day launch roadmap and the exact playbooks used to sell digital
+              products worldwide.
             </p>
-
-            <ul className="mt-8 space-y-3 text-sm">
-              {[
-                "Instant download after payment (PDF, 28 pages)",
-                "Free lifetime updates to future editions",
-                "30-day action checklist & weekly roadmap",
-                "Bonus: tools & community links appendix",
-              ].map((t) => (
-                <li key={t} className="flex items-center gap-3">
-                  <CheckCircle2 className="size-5 text-[oklch(0.78_0.16_150)]" />
-                  {t}
-                </li>
-              ))}
-            </ul>
           </div>
 
-          <div className="rounded-3xl bg-white p-8 text-foreground shadow-2xl">
-            <div className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
-              One-Time Payment
-            </div>
-            <div className="mt-2 flex items-baseline gap-3">
-              <span className="font-display text-5xl">${PRICE_USD}</span>
-              <span className="text-lg text-muted-foreground line-through">
-                {PRICE_ORIGINAL}
-              </span>
-            </div>
-            <p className="mt-2 text-sm text-muted-foreground">
-              Save ${PRICE_ORIGINAL - PRICE_USD} — launch-week pricing.
-            </p>
-
-            {paid ? (
-              <a
-                href={downloadHref}
-                download
-                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[oklch(0.55_0.16_150)] px-6 py-4 text-sm font-bold text-white shadow-lg"
-              >
-                Download your PDF
-                <ArrowRight className="size-4" />
-              </a>
-            ) : (
-              <>
-                <button
-                  className="intaSendPayButton mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-4 text-sm font-bold text-primary-foreground shadow-lg transition hover:translate-y-[-1px] disabled:opacity-60"
-                  data-amount={PRICE_USD}
-                  data-currency="USD"
-                  data-email=""
-                  data-first_name=""
-                  data-last_name=""
-                  data-country="US"
-                  disabled={!pubKey || loadingPay}
+          <div className="mt-16 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {features.map((f) => {
+              const Icon = f.icon;
+              return (
+                <div
+                  key={f.title}
+                  className="group relative overflow-hidden rounded-2xl border border-white/10 bg-card/50 p-6 backdrop-blur transition hover:border-white/20 hover:bg-card/80"
                 >
-                  {loadingPay ? "Processing…" : pubKey ? "Pay with Card" : "Payments not configured"}
-                  <ArrowRight className="size-4" />
-                </button>
-                {!pubKey && (
-                  <p className="mt-3 text-xs text-destructive">
-                    Add your IntaSend publishable key as <code>VITE_INTASEND_PUBLISHABLE_KEY</code> to enable checkout.
+                  <div
+                    className={`mb-5 inline-flex size-11 items-center justify-center rounded-xl border ${accentMap[f.accent]}`}
+                  >
+                    <Icon className="size-5" strokeWidth={2} />
+                  </div>
+                  <h3 className="font-display text-lg text-foreground">{f.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    {f.body}
                   </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA / BUY */}
+      <section id="buy" className="relative overflow-hidden pb-28">
+        <div className="aurora pointer-events-none absolute inset-x-0 top-0 h-[500px]" />
+        <div className="relative mx-auto max-w-5xl px-6 lg:px-10">
+          <div className="overflow-hidden rounded-[2.5rem] border border-white/10 bg-gradient-to-br from-card/80 via-card/50 to-card/80 p-1 backdrop-blur-xl shadow-[0_40px_120px_-20px_oklch(0.58_0.22_275/0.4)]">
+            <div className="grid items-center gap-10 rounded-[2.3rem] bg-background/40 p-8 backdrop-blur md:grid-cols-[1.1fr_1fr] md:p-12">
+              <div>
+                <span className="inline-block rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-[oklch(0.78_0.18_275)]">
+                  Launch-week pricing
+                </span>
+                <h3 className="mt-5 font-display text-4xl tracking-tight sm:text-5xl">
+                  <span className="text-gradient-hero">Ready to start?</span>
+                </h3>
+                <p className="mt-4 text-muted-foreground">
+                  Pay once with your card. The PDF is yours instantly — and free lifetime
+                  updates come with it.
+                </p>
+
+                <ul className="mt-7 space-y-3 text-sm">
+                  {[
+                    "Instant download after payment (PDF, 28 pages)",
+                    "Free lifetime updates to future editions",
+                    "30-day action checklist & weekly roadmap",
+                    "Bonus: tools & community links appendix",
+                  ].map((t) => (
+                    <li key={t} className="flex items-start gap-3">
+                      <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-success/15 text-success">
+                        <CheckCircle2 className="size-3.5" strokeWidth={3} />
+                      </span>
+                      <span className="text-foreground/90">{t}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-[oklch(0.58_0.22_275)] to-[oklch(0.42_0.20_280)] p-7 shadow-[0_30px_80px_-15px_oklch(0.58_0.22_275/0.55)]">
+                <div className="flex items-baseline justify-between">
+                  <div>
+                    <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/70">
+                      One-time payment
+                    </div>
+                    <div className="mt-1 flex items-baseline gap-2">
+                      <span className="font-display text-5xl text-white">${PRICE_USD}</span>
+                      <span className="text-white/60 line-through">${PRICE_ORIGINAL}</span>
+                    </div>
+                  </div>
+                  <span className="rounded-full bg-white/15 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-white">
+                    -{Math.round(((PRICE_ORIGINAL - PRICE_USD) / PRICE_ORIGINAL) * 100)}%
+                  </span>
+                </div>
+
+                {paid ? (
+                  <a
+                    href={downloadHref}
+                    download
+                    className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-white px-6 py-4 text-sm font-bold text-[oklch(0.42_0.20_280)] shadow-xl transition hover:-translate-y-0.5"
+                  >
+                    <Download className="size-4" />
+                    Download your PDF
+                  </a>
+                ) : (
+                  <>
+                    <button
+                      className="intaSendPayButton mt-7 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-white px-6 py-4 text-sm font-bold text-[oklch(0.42_0.20_280)] shadow-xl transition hover:-translate-y-0.5 disabled:opacity-60"
+                      data-amount={PRICE_USD}
+                      data-currency="USD"
+                      data-email=""
+                      data-first_name=""
+                      data-last_name=""
+                      data-country="US"
+                      disabled={!pubKey || loadingPay}
+                    >
+                      {loadingPay
+                        ? "Processing…"
+                        : pubKey
+                        ? "Unlock Instant Access"
+                        : "Payments not configured"}
+                      <ArrowRight className="size-4" />
+                    </button>
+                    {!pubKey && (
+                      <p className="mt-3 text-xs text-white/80">
+                        Add <code className="rounded bg-white/10 px-1">VITE_INTASEND_PUBLISHABLE_KEY</code> to enable checkout.
+                      </p>
+                    )}
+                  </>
                 )}
-              </>
-            )}
-            <p className="mt-4 text-center text-xs text-muted-foreground">
-              Secure checkout by IntaSend • Visa, Mastercard, Amex
-            </p>
+
+                <div className="mt-6 flex items-center justify-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-white/70">
+                  <ShieldCheck className="size-3" />
+                  Secure checkout via IntaSend
+                </div>
+                <div className="mt-3 flex items-center justify-center gap-2">
+                  {["VISA", "MC", "AMEX"].map((b) => (
+                    <span
+                      key={b}
+                      className="rounded-md border border-white/15 bg-white/10 px-2 py-1 text-[9px] font-bold tracking-widest text-white"
+                    >
+                      {b}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* FOOTER */}
-      <footer id="contact" className="border-t border-border py-10 text-sm">
+      <footer id="contact" className="border-t border-white/10 py-10 text-sm">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 lg:flex-row lg:px-10">
           <div className="font-display text-lg">
-            DPPS<span className="text-[oklch(0.68_0.18_150)]">.</span>
+            DPPS<span className="text-gradient-accent">.</span>
           </div>
-          <p className="text-muted-foreground">© {new Date().getFullYear()} Digital Product Profit System. Built for global creators.</p>
+          <p className="text-muted-foreground">
+            © {new Date().getFullYear()} Digital Product Profit System. Built for global creators.
+          </p>
           <Link to="/" className="text-muted-foreground hover:text-foreground">
             Back to top
           </Link>

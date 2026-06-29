@@ -5,7 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-display: "Archivo Black", "Arial Black", sans-serif;
+  --font-display: "Outfit", "Inter", sans-serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
 
   --radius-sm: calc(var(--radius) - 4px);
@@ -39,6 +39,8 @@
 
   --color-ink: var(--ink);
   --color-ink-foreground: var(--ink-foreground);
+  --color-surface: var(--surface);
+  --color-surface-foreground: var(--surface-foreground);
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);
   --color-highlight: var(--highlight);
@@ -47,63 +49,44 @@
 :root {
   --radius: 1.25rem;
 
-  --background: oklch(0.99 0.005 95);
-  --foreground: oklch(0.15 0.02 250);
+  /* Dark luxe editorial palette */
+  --background: oklch(0.16 0.012 270);          /* near-black neutral */
+  --foreground: oklch(0.98 0.005 95);
 
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.15 0.02 250);
+  --card: oklch(0.20 0.015 270);
+  --card-foreground: oklch(0.98 0.005 95);
 
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.15 0.02 250);
+  --popover: oklch(0.20 0.015 270);
+  --popover-foreground: oklch(0.98 0.005 95);
 
-  /* Deep navy primary like the reference CTA */
-  --primary: oklch(0.18 0.04 260);
+  /* Electric indigo primary */
+  --primary: oklch(0.58 0.22 275);
   --primary-foreground: oklch(0.99 0.005 95);
 
-  --secondary: oklch(0.96 0.005 95);
-  --secondary-foreground: oklch(0.18 0.04 260);
+  --secondary: oklch(0.24 0.018 270);
+  --secondary-foreground: oklch(0.98 0.005 95);
 
-  --muted: oklch(0.95 0.008 95);
-  --muted-foreground: oklch(0.45 0.02 250);
+  --muted: oklch(0.24 0.018 270);
+  --muted-foreground: oklch(0.68 0.02 270);
 
-  --accent: oklch(0.96 0.008 95);
-  --accent-foreground: oklch(0.18 0.04 260);
+  --accent: oklch(0.74 0.16 200);               /* cyan accent for gradient */
+  --accent-foreground: oklch(0.15 0.02 250);
 
-  --destructive: oklch(0.6 0.22 27);
+  --destructive: oklch(0.65 0.22 27);
   --destructive-foreground: oklch(0.99 0.005 95);
 
-  --border: oklch(0.9 0.01 95);
-  --input: oklch(0.9 0.01 95);
-  --ring: oklch(0.18 0.04 260);
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.58 0.22 275);
 
   /* Custom semantic tokens */
-  --ink: oklch(0.16 0.02 250);            /* dark stat bar bg */
+  --ink: oklch(0.12 0.012 270);
   --ink-foreground: oklch(0.98 0.005 95);
-  --success: oklch(0.68 0.18 150);        /* green check circle */
-  --success-foreground: oklch(0.99 0.005 95);
-  --highlight: oklch(0.82 0.18 80);       /* orange accent like book title */
-}
-
-.dark {
-  --background: oklch(0.16 0.02 250);
-  --foreground: oklch(0.98 0.005 95);
-  --card: oklch(0.2 0.03 255);
-  --card-foreground: oklch(0.98 0.005 95);
-  --popover: oklch(0.2 0.03 255);
-  --popover-foreground: oklch(0.98 0.005 95);
-  --primary: oklch(0.98 0.005 95);
-  --primary-foreground: oklch(0.18 0.04 260);
-  --secondary: oklch(0.25 0.03 255);
-  --secondary-foreground: oklch(0.98 0.005 95);
-  --muted: oklch(0.25 0.03 255);
-  --muted-foreground: oklch(0.7 0.02 250);
-  --accent: oklch(0.25 0.03 255);
-  --accent-foreground: oklch(0.98 0.005 95);
-  --destructive: oklch(0.7 0.19 22);
-  --destructive-foreground: oklch(0.98 0.005 95);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.7 0.04 256);
+  --surface: oklch(0.22 0.015 270);
+  --surface-foreground: oklch(0.98 0.005 95);
+  --success: oklch(0.74 0.18 155);
+  --success-foreground: oklch(0.12 0.012 270);
+  --highlight: oklch(0.82 0.18 80);
 }
 
 @layer base {
@@ -124,14 +107,38 @@
 
   h1, h2, h3, .font-display {
     font-family: var(--font-display);
-    letter-spacing: -0.01em;
+    letter-spacing: -0.02em;
+    font-weight: 900;
   }
 }
 
 @utility pedestal {
   background: radial-gradient(
     ellipse at center,
-    color-mix(in oklab, var(--ink) 18%, transparent) 0%,
+    color-mix(in oklab, var(--primary) 35%, transparent) 0%,
     transparent 65%
   );
+  filter: blur(40px);
+}
+
+@utility aurora {
+  background: radial-gradient(
+    ellipse 60% 50% at 50% 0%,
+    color-mix(in oklab, var(--primary) 30%, transparent) 0%,
+    transparent 70%
+  );
+}
+
+@utility text-gradient-hero {
+  background: linear-gradient(180deg, oklch(1 0 0) 0%, oklch(0.55 0.01 270) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility text-gradient-accent {
+  background: linear-gradient(90deg, oklch(0.68 0.20 275), oklch(0.78 0.16 200));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
