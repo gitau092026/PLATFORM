@@ -305,21 +305,21 @@ function LandingPage() {
       <section id="preview" className="py-16 sm:py-24 lg:py-32">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-10">
           <div className="mx-auto max-w-2xl text-center">
-            <span className="inline-block rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+            <span className="inline-block rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground sm:text-[11px] sm:tracking-[0.2em]">
               What's Inside
             </span>
-            <h2 className="mt-6 font-display text-4xl tracking-tight sm:text-5xl lg:text-6xl">
+            <h2 className="mt-5 font-display text-3xl tracking-tight sm:mt-6 sm:text-5xl lg:text-6xl">
               <span className="text-gradient-hero">Everything you need to</span>
               <br />
               <span className="text-gradient-accent">launch & profit</span>
             </h2>
-            <p className="mt-5 text-muted-foreground">
+            <p className="mt-4 text-sm text-muted-foreground sm:mt-5 sm:text-base">
               12 modules, a 30-day launch roadmap and the exact playbooks used to sell digital
               products worldwide.
             </p>
           </div>
 
-          <div className="mt-16 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid gap-4 sm:mt-16 sm:grid-cols-2 lg:grid-cols-3">
             {features.map((f) => {
               const Icon = f.icon;
               return (
