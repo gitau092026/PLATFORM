@@ -452,7 +452,7 @@ function LandingPage() {
 
       {/* FOOTER */}
       <footer id="contact" className="border-t border-white/10 py-10 text-sm">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 lg:flex-row lg:px-10">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 text-center sm:px-6 lg:flex-row lg:px-10 lg:text-left">
           <div className="font-display text-lg">
             DPPS<span className="text-gradient-accent">.</span>
           </div>
