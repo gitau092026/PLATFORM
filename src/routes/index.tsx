@@ -7,24 +7,23 @@ import pdfAsset from "@/assets/guide.pdf.asset.json";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Digital Product Profit System — Kenya Edition 2026" },
+      { title: "Digital Product Profit System — Global Edition 2026" },
       {
         name: "description",
         content:
-          "The complete A-to-Z blueprint Kenyans use to launch automated digital product businesses earning 100K+ KES per month. Instant M-Pesa & card checkout.",
+          "The complete A-to-Z blueprint Kenyans use to launch automated digital product businesses earning $5,000+ USD per month. Instant card checkout.",
       },
-      { property: "og:title", content: "Digital Product Profit System — Kenya Edition" },
+      { property: "og:title", content: "Digital Product Profit System — Global Edition" },
       {
         property: "og:description",
         content:
-          "Build, launch and scale a digital product business in 30 days. Designed for the Kenyan market with M-Pesa funnels.",
+          "Build, launch and scale a digital product business in 30 days. A modern playbook for selling digital products worldwide.",
       },
     ],
   }),
   component: LandingPage,
 });
 
-const PRICE_KES = 1499;
 const PRICE_USD = 12;
 const PRICE_ORIGINAL = 35;
 
@@ -37,27 +36,27 @@ const stats = [
 
 const features = [
   {
-    title: "Pick a Profitable Kenyan Niche",
-    body: "Identify hot, urgent problems Kenyans pay to solve — from NGO templates to KCSE revision packs — and avoid the broad niches that never sell.",
+    title: "Pick a Profitable Niche",
+    body: "Identify hot, urgent problems people pay to solve — from templates to mini-courses — and avoid the broad niches that never sell.",
   },
   {
     title: "Build Your Product in 7 Days",
     body: "Use free AI tools to write, design, and package a polished PDF, template pack, or mini-course in a single week, even with zero prior experience.",
   },
   {
-    title: "Automated M-Pesa Storefront",
-    body: "Set up a 24/7 checkout that accepts M-Pesa and card payments, delivers the product instantly, and runs while you sleep.",
+    title: "Automated Card Storefront",
+    body: "Set up a 24/7 checkout that accepts Visa, Mastercard and Amex, delivers the product instantly, and runs while you sleep.",
   },
   {
-    title: "The M-Pesa DM Funnel",
-    body: "Kenya's most powerful conversion strategy: turn a single TikTok or Instagram post into daily Till-number deposits using a simple DM script.",
+    title: "The DM-to-Checkout Funnel",
+    body: "The single most powerful conversion strategy: turn one TikTok or Instagram post into daily card deposits using a simple DM script.",
   },
   {
-    title: "Sales Copy That Kenyans Click",
-    body: "Plug-and-play headlines, hooks and WhatsApp scripts that overcome the 'ni genuine?' objection and convert browsers into Buy Now taps.",
+    title: "Sales Copy That Converts",
+    body: "Plug-and-play headlines, hooks and DM scripts that overcome the "is this legit?" objection and convert browsers into Buy Now taps.",
   },
   {
-    title: "Scale Beyond 100K KES / Month",
+    title: "Scale Beyond $5,000 / Month",
     body: "Stack multiple products, build an email list that resells for you, and turn one offer into a multi-product digital empire.",
   },
 ];
@@ -170,8 +169,8 @@ function LandingPage() {
               <span className="text-[oklch(0.68_0.18_150)]">.</span>
             </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              The A-to-Z blueprint Kenyans use to launch automated digital product
-              businesses earning <span className="font-semibold text-foreground">100K+ KES per month</span>.
+              The A-to-Z blueprint creators use to launch automated digital product
+              businesses earning <span className="font-semibold text-foreground">$5,000+ USD per month</span>.
               Crazy secrets, checklists & playbooks used by the top 3% of digital creators.
             </p>
 
@@ -186,8 +185,8 @@ function LandingPage() {
                 </span>
               </a>
               <div className="text-sm text-muted-foreground">
-                <span className="line-through opacity-60">KES {PRICE_ORIGINAL.toLocaleString()}</span>{" "}
-                <span className="font-bold text-foreground">KES {PRICE_KES.toLocaleString()}</span>
+                <span className="line-through opacity-60">${PRICE_ORIGINAL}</span>{" "}
+                <span className="font-bold text-foreground">${PRICE_USD}</span>
               </div>
             </div>
 
@@ -245,7 +244,7 @@ function LandingPage() {
             <h2 className="font-display text-4xl sm:text-5xl">Discover the Content</h2>
             <p className="mt-4 text-muted-foreground">
               12 modules, a 30-day launch roadmap and the exact playbooks used to sell digital
-              products in Kenya — built for M-Pesa, TikTok and the modern Kenyan buyer.
+              products worldwide — built for TikTok, Instagram and the modern online buyer.
             </p>
           </div>
 
@@ -272,13 +271,13 @@ function LandingPage() {
             <h2 className="font-display text-4xl sm:text-5xl">What&apos;s there for you?</h2>
             <p className="mt-4 max-w-xl text-white/70">
               Stop trading hours for shillings. Build once, sell forever. Instant access — pay
-              with M-Pesa or card and the PDF is yours to download.
+              with your card and the PDF is yours to download.
             </p>
 
             <ul className="mt-8 space-y-3 text-sm">
               {[
                 "Instant download after payment (PDF, 28 pages)",
-                "Free lifetime updates to future Kenya editions",
+                "Free lifetime updates to future editions",
                 "30-day action checklist & weekly roadmap",
                 "Bonus: tools & community links appendix",
               ].map((t) => (
@@ -295,13 +294,13 @@ function LandingPage() {
               One-Time Payment
             </div>
             <div className="mt-2 flex items-baseline gap-3">
-              <span className="font-display text-5xl">KES {PRICE_KES.toLocaleString()}</span>
+              <span className="font-display text-5xl">${PRICE_USD}</span>
               <span className="text-lg text-muted-foreground line-through">
-                {PRICE_ORIGINAL.toLocaleString()}
+                {PRICE_ORIGINAL}
               </span>
             </div>
             <p className="mt-2 text-sm text-muted-foreground">
-              Save KES {(PRICE_ORIGINAL - PRICE_KES).toLocaleString()} — launch-week pricing.
+              Save ${PRICE_ORIGINAL - PRICE_USD} — launch-week pricing.
             </p>
 
             {paid ? (
@@ -317,15 +316,15 @@ function LandingPage() {
               <>
                 <button
                   className="intaSendPayButton mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-4 text-sm font-bold text-primary-foreground shadow-lg transition hover:translate-y-[-1px] disabled:opacity-60"
-                  data-amount={PRICE_KES}
-                  data-currency="KES"
+                  data-amount={PRICE_USD}
+                  data-currency="USD"
                   data-email=""
                   data-first_name=""
                   data-last_name=""
-                  data-country="KE"
+                  data-country="US"
                   disabled={!pubKey || loadingPay}
                 >
-                  {loadingPay ? "Processing…" : pubKey ? "Pay with M-Pesa / Card" : "Payments not configured"}
+                  {loadingPay ? "Processing…" : pubKey ? "Pay with Card" : "Payments not configured"}
                   <ArrowRight className="size-4" />
                 </button>
                 {!pubKey && (
@@ -336,7 +335,7 @@ function LandingPage() {
               </>
             )}
             <p className="mt-4 text-center text-xs text-muted-foreground">
-              Secure checkout by IntaSend • M-Pesa, Visa, Mastercard
+              Secure checkout by IntaSend • Visa, Mastercard, Amex
             </p>
           </div>
         </div>
@@ -348,7 +347,7 @@ function LandingPage() {
           <div className="font-display text-lg">
             DPPS<span className="text-[oklch(0.68_0.18_150)]">.</span>
           </div>
-          <p className="text-muted-foreground">© {new Date().getFullYear()} Digital Product Profit System. Made in Kenya.</p>
+          <p className="text-muted-foreground">© {new Date().getFullYear()} Digital Product Profit System. Built for global creators.</p>
           <Link to="/" className="text-muted-foreground hover:text-foreground">
             Back to top
           </Link>
