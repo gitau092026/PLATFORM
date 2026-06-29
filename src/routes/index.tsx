@@ -196,7 +196,7 @@ function LandingPage() {
       </header>
 
       {/* HERO */}
-      <section id="top" className="relative overflow-hidden pt-32 pb-20 lg:pt-40 lg:pb-28">
+      <section id="top" className="relative overflow-hidden pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-40 lg:pb-28">
         {/* Aurora glow */}
         <div className="aurora pointer-events-none absolute inset-x-0 -top-40 h-[600px]" />
         {/* Grid background */}
@@ -210,28 +210,28 @@ function LandingPage() {
           }}
         />
 
-        <div className="relative mx-auto grid max-w-7xl items-center gap-16 px-6 lg:grid-cols-[1.1fr_1fr] lg:px-10">
-          <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[oklch(0.78_0.18_275)]">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 sm:gap-12 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:px-10">
+          <div className="order-2 lg:order-1">
+            <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[oklch(0.78_0.18_275)] sm:text-[11px]">
               <Sparkles className="size-3" />
               Limited Edition Guide
             </span>
-            <h1 className="mt-6 font-display text-5xl leading-[0.95] tracking-tight sm:text-6xl lg:text-7xl">
+            <h1 className="mt-5 font-display text-4xl leading-[0.95] tracking-tight sm:mt-6 sm:text-6xl lg:text-7xl">
               <span className="text-gradient-hero">Digital Product</span>
               <br />
               <span className="text-gradient-accent">Profit System</span>
             </h1>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <p className="mt-5 max-w-xl text-sm leading-relaxed text-muted-foreground sm:mt-6 sm:text-base lg:text-lg">
               The A-to-Z blueprint creators use to launch automated digital product
               businesses earning{" "}
               <span className="font-semibold text-foreground">$5,000+ USD per month</span> —
               built for TikTok, Instagram and the modern online buyer.
             </p>
 
-            <div className="mt-10 flex flex-wrap items-center gap-5">
+            <div className="mt-8 flex flex-wrap items-center gap-4 sm:mt-10 sm:gap-5">
               <a
                 href="#buy"
-                className="group inline-flex items-center gap-3 rounded-full bg-primary px-7 py-4 text-sm font-bold text-primary-foreground shadow-[0_20px_60px_-15px_oklch(0.58_0.22_275/0.7)] transition hover:-translate-y-0.5"
+                className="group inline-flex items-center gap-3 rounded-full bg-primary px-6 py-3.5 text-sm font-bold text-primary-foreground shadow-[0_20px_60px_-15px_oklch(0.58_0.22_275/0.7)] transition hover:-translate-y-0.5 sm:px-7 sm:py-4"
               >
                 Grab Your Copy
                 <span className="grid size-7 place-items-center rounded-full bg-white/15 transition group-hover:translate-x-1">
@@ -241,14 +241,14 @@ function LandingPage() {
               <div className="flex items-baseline gap-2 text-sm">
                 <span className="text-muted-foreground line-through">${PRICE_ORIGINAL}</span>
                 <span className="font-display text-2xl text-foreground">${PRICE_USD}</span>
-                <span className="text-xs font-semibold uppercase tracking-widest text-[oklch(0.78_0.18_155)]">
+                <span className="text-[10px] font-semibold uppercase tracking-widest text-[oklch(0.78_0.18_155)] sm:text-xs">
                   Save {Math.round(((PRICE_ORIGINAL - PRICE_USD) / PRICE_ORIGINAL) * 100)}%
                 </span>
               </div>
             </div>
 
-            <div className="mt-10 flex items-center gap-4 text-xs text-muted-foreground">
-              <div className="flex -space-x-2">
+            <div className="mt-8 flex items-center gap-4 text-xs text-muted-foreground sm:mt-10">
+              <div className="flex shrink-0 -space-x-2">
                 {[0, 1, 2, 3].map((i) => (
                   <div
                     key={i}
@@ -256,24 +256,24 @@ function LandingPage() {
                   />
                 ))}
               </div>
-              <div>
+              <div className="min-w-0">
                 <div className="font-semibold text-foreground">★★★★★ 4.9 / 5</div>
-                <div>Loved by 5,200+ creators worldwide</div>
+                <div className="truncate">Loved by 5,200+ creators worldwide</div>
               </div>
             </div>
           </div>
 
           {/* Book mockup */}
-          <div className="relative mx-auto flex w-full max-w-md items-end justify-center lg:max-w-none">
-            <div className="pedestal absolute bottom-0 left-1/2 z-0 h-32 w-[90%] -translate-x-1/2 rounded-[50%]" />
+          <div className="relative order-1 mx-auto flex w-full max-w-xs items-end justify-center sm:max-w-sm lg:order-2 lg:max-w-none">
+            <div className="pedestal absolute bottom-0 left-1/2 z-0 h-24 w-[90%] -translate-x-1/2 rounded-[50%] sm:h-32" />
             <img
               src={bookCover}
               alt="Digital Product Profit System book cover"
               width={1024}
               height={1280}
-              className="relative z-10 max-h-[560px] w-auto -rotate-3 drop-shadow-[0_40px_60px_oklch(0.08_0.02_270/0.7)] transition-transform duration-700 hover:rotate-0"
+              className="relative z-10 max-h-[360px] w-auto -rotate-3 drop-shadow-[0_40px_60px_oklch(0.08_0.02_270/0.7)] transition-transform duration-700 hover:rotate-0 sm:max-h-[460px] lg:max-h-[560px]"
             />
-            <div className="absolute right-2 top-8 z-20 rounded-full border border-white/15 bg-card/80 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-foreground backdrop-blur">
+            <div className="absolute right-0 top-4 z-20 rounded-full border border-white/15 bg-card/80 px-2.5 py-1 text-[9px] font-bold uppercase tracking-widest text-foreground backdrop-blur sm:right-2 sm:top-8 sm:px-3 sm:text-[10px]">
               2026 Edition
             </div>
           </div>
