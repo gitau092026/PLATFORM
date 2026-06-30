@@ -30,7 +30,7 @@ function AdminProductForm() {
     originalPriceUsd: 0,
     priceKes: 0,
     originalPriceKes: 0,
-    coverImage: '/src/assets/book-cover.png',
+    coverImage: '/book-cover.png',
     pdfAssetUrl: 'guide.pdf',
     stats: '[]',
     features: '[]',
