@@ -30,7 +30,7 @@ function AdminProductForm() {
     originalPriceUsd: 0,
     priceKes: 0,
     originalPriceKes: 0,
-    coverImage: 'https://xnvibozhaztmwxgfbzvy.supabase.co/storage/v1/object/public/product-files/book-cover.png',
+    coverImage: '/book-cover.png',
     pdfAssetUrl: 'guide.pdf',
     stats: '[]',
     features: '[]',
